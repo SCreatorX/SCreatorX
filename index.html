@@ -414,6 +414,7 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
 .hero-about-title { margin: 0 0 13px; font-size: 23px; }
 .hero-photo { max-width: 320px; }
 .hero-about p + p { margin-top: 12px; }
+.hero-grid:has(> .hero-photo[hidden]) { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 840px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .hero-photo { justify-self: center; }
@@ -486,7 +487,8 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
         </a>
       </div>
     </div>
-    <aside class="hero-photo" aria-label="Portrait placeholder">
+    <!-- Portrait hidden for now; remove the hidden attribute to show it again. -->
+    <aside class="hero-photo" aria-label="Portrait placeholder" hidden>
       <!-- Replace the inner placeholder with <img src="assets/profile.jpg" alt="Jiaqi Liang"> and remove photo-placeholder from the frame. -->
       <div class="photo-frame photo-placeholder">
         <div class="photo-placeholder-inner">
