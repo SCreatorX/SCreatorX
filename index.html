@@ -279,13 +279,166 @@
     .edu-time { flex-basis: 100%; }
     nav .links { display: none; }
   }
+
+/* ---------- visual refresh ---------- */
+:root {
+  --bg: #f5f1eb;
+  --surface: #fbfaf7;
+  --ink: #1a1917;
+  --ink-soft: #655f58;
+  --ink-faint: #9a9188;
+  --accent: #bd6348;
+  --accent-soft: #f2ded5;
+  --line: #ded6cc;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --display: "Fraunces", "Source Serif 4", Georgia, serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+html { background: var(--bg); }
+body {
+  background:
+    radial-gradient(860px 500px at 8% 0%, rgba(189, 99, 72, .14), transparent 68%),
+    radial-gradient(700px 460px at 96% 18%, rgba(69, 91, 112, .11), transparent 64%),
+    var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+body::before { opacity: .18; background-size: 32px 32px; }
+/* nav + hero */
+nav { background: rgba(245,241,235,.78); border-bottom: 1px solid rgba(222,214,204,.86); }
+nav .wrap { height: 72px; }
+nav .brand { font-size: 16px; letter-spacing: .02em; }
+nav .links a { position: relative; margin-left: 24px; color: var(--ink-soft); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+nav .links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -7px; height: 1px; background: var(--accent); transition: right .2s ease; }
+nav .links a:hover, nav .links a.active { color: var(--accent); text-decoration: none; }
+nav .links a:hover::after, nav .links a.active::after { right: 0; }
+header.hero { min-height: calc(100svh - 72px); padding: 86px 0 110px; display: flex; align-items: center; }
+.hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .78fr); gap: clamp(44px, 8vw, 110px); align-items: center; }
+.hero-text { min-width: 0; }
+.hero-kicker { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.hero-kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+.hero h1 { margin-top: 24px; font-family: var(--display); font-size: clamp(56px, 7.4vw, 94px); font-weight: 600; letter-spacing: -.06em; line-height: .94; }
+.hero .cn-name { display: block; margin: 18px 0 0; color: var(--ink-faint); font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); letter-spacing: -.02em; }
+.hero .tagline { max-width: 530px; margin-top: 28px; color: var(--ink-soft); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; }
+.hero .affil { margin-top: 28px; color: var(--ink-faint); font-size: 14px; }
+.hero-about-title { margin: 34px 0 0; color: var(--ink); font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+.hero-about-title::after { display: none; }
+.contact { margin-top: 30px; gap: 9px; }
+.contact a { padding: 9px 14px; border-color: var(--line); border-radius: 5px; background: rgba(251,250,247,.74); font-size: 12px; letter-spacing: .02em; }
+.contact a:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); transform: translateY(-2px); }
+.hero-photo { width: 100%; max-width: 370px; justify-self: end; }
+.photo-frame {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid rgba(26,25,23,.14); border-radius: 24px;
+  background: linear-gradient(145deg, #d7c1b1 0%, #b8c2c5 48%, #6f7d80 100%); box-shadow: 20px 24px 0 rgba(189,99,72,.14), 0 22px 50px rgba(55,45,38,.14);
+}
+.photo-placeholder::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(255,255,255,.46); border-radius: 50% 50% 42% 42%; transform: rotate(-8deg); }
+.photo-placeholder::after { content: ""; position: absolute; width: 64%; aspect-ratio: 1; right: -18%; bottom: -17%; border-radius: 50%; background: rgba(248,242,233,.25); }
+.photo-placeholder { display: grid; place-items: center; isolation: isolate; }
+.photo-placeholder-inner { position: relative; z-index: 1; padding: 22px; text-align: center; color: rgba(255,255,255,.92); }
+.photo-placeholder-mark { font-family: var(--display); font-size: clamp(72px, 12vw, 126px); font-weight: 600; line-height: .8; letter-spacing: -.08em; text-shadow: 0 12px 30px rgba(27,26,24,.14); }
+.photo-placeholder-label { margin-top: 22px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.photo-placeholder-hint { margin-top: 8px; color: rgba(255,255,255,.7); font-size: 12px; }
+.photo-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 2px 0; color: var(--ink-faint); font-size: 12px; }
+.photo-caption a { color: var(--ink); border-bottom: 1px solid var(--ink-faint); }
+.photo-caption a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+/* content sections */
+section { padding: 84px 0; border-top: 1px solid var(--line); }
+h2 { margin-bottom: 28px; color: var(--ink); font-size: clamp(30px, 4vw, 44px); letter-spacing: -.045em; }
+h2::after { height: 1px; background: var(--line); }
+.prose { max-width: 840px; color: var(--ink-soft); font-size: 16px; line-height: 1.8; }
+.prose p { max-width: 72ch; }
+.prose a { color: var(--ink); border-bottom: 1px solid rgba(189,99,72,.48); }
+.news li, .timeline li, .edu-card, .pub { border-color: var(--line); background: rgba(251,250,247,.8); box-shadow: none; }
+.news li, .timeline li { border-radius: 8px; }
+.news li:hover, .timeline li:hover, .edu-card:hover { border-color: rgba(189,99,72,.55); }
+.news::before { background: linear-gradient(to top, var(--line), var(--accent)); }
+.news li::before, .timeline li::before { border-color: var(--accent); background: var(--bg); }
+.news .hl, .tl-role { color: var(--accent); }
+.pub { border-radius: 16px; padding: 18px; gap: 24px; }
+.pub:hover { border-color: rgba(189,99,72,.6); box-shadow: 0 14px 28px rgba(55,45,38,.08); }
+.pub-media { flex-basis: 284px; height: 188px; border-radius: 10px; border-color: var(--line); background: #ede8e1; }
+.pub-media.has-img { border-color: var(--line); }
+.pub-media img, .pub-media video { object-fit: contain; }
+.pub-title { font-size: 19px; }
+.pub-links a { border-color: rgba(189,99,72,.35); background: var(--accent-soft); color: var(--accent); }
+.pub-links a:hover { background: var(--accent); border-color: var(--accent); }
+.badge.award { background: var(--accent); }
+.edu-card { border-radius: 10px; }
+footer { padding: 40px 0 58px; border-top-color: var(--line); }
+
+/* reveal after entry */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 840px) {
+  header.hero { padding: 70px 0 86px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 52px; text-align: left; }
+  .hero-photo { justify-self: start; width: min(100%, 340px); }
+  .photo-frame { box-shadow: 12px 16px 0 rgba(189,99,72,.14), 0 18px 38px rgba(55,45,38,.13); }
+}
+@media (max-width: 720px) {
+  nav .wrap { height: 62px; }
+  nav .links { display: none; }
+  header.hero { min-height: auto; padding: 70px 0 72px; }
+  .hero h1 { font-size: clamp(52px, 16vw, 76px); }
+  .hero .cn-name { font-size: 28px; }
+  .hero-photo { width: min(100%, 330px); margin: 0 auto; }
+  .contact { justify-content: flex-start; }
+  section { padding: 64px 0; }
+  .pub { padding: 14px; }
+  .pub-media { flex-basis: auto; width: 100%; height: 190px; }
+  .photo-caption { font-size: 11px; }
+}
+
+/* Navigation and accessibility behavior */
+section, header.hero { scroll-margin-top: 86px; }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+#top:focus { outline: none; }
+.photo-caption a[aria-disabled="true"] { cursor: default; }
+@media (max-width: 720px) {
+  nav .wrap { height: auto; padding-top: 12px; padding-bottom: 10px; flex-direction: column; align-items: flex-start; gap: 9px; }
+  nav .links { display: flex; overflow-x: auto; max-width: 100%; gap: 20px; padding-bottom: 8px; }
+  nav .links a { margin: 0; white-space: nowrap; font-size: 10px; }
+  .hero-grid { text-align: left; }
+  section, header.hero { scroll-margin-top: 102px; }
+}
+
+
+/* The introduction sits beside the portrait, directly under the name. */
+header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
+.hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(260px, .7fr); gap: 64px; }
+.hero h1 { font-size: clamp(54px, 6.3vw, 78px); }
+.hero-about { margin-top: 26px; font-size: 14.5px; line-height: 1.8; scroll-margin-top: 96px; }
+.hero-about-title { margin: 0 0 13px; font-size: 23px; }
+.hero-photo { max-width: 320px; }
+.hero-about p + p { margin-top: 12px; }
+@media (max-width: 840px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .hero-photo { justify-self: center; }
+}
+@media (max-width: 720px) {
+  header.hero { padding: 42px 0 60px; }
+  .hero h1 { font-size: clamp(50px, 13vw, 70px); }
+  .hero-about { scroll-margin-top: 108px; }
+  .news li { flex-direction: column; gap: 4px; }
+  .news time { flex-basis: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
 
-<nav>
+<div id="site-content">
+<nav aria-label="Main navigation">
   <div class="wrap">
-    <span class="brand">Jiaqi Liang</span>
+    <a class="brand" href="#top">Jiaqi Liang</a>
     <span class="links">
       <a href="#about">About</a>
       <a href="#news">News</a>
@@ -296,63 +449,75 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top" tabindex="-1">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1>Jiaqi Liang<span class="cn-name">梁嘉琦</span></h1>
-      <p class="tagline">M.S. student in <b>Artificial Intelligence</b></p>
-      <p class="affil">Peking University · Beijing, China</p>
-      <div class="contact">
-        <a href="mailto:jiaqiliang@stu.pku.edu.cn">
-          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7L4 6v12h16V6l-8 5zm0-2 8-5H4l8 5z"/></svg>
-          Email
-        </a>
-        <a href="https://scholar.google.com/citations?user=LTiSIEcAAAAJ" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
-          Google Scholar
-        </a>
-        <a href="https://github.com/SCreatorX" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-          GitHub
-        </a>
-        <a href="assets/cv.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
-          CV
-        </a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="wrap prose">
-    <h2>About Me</h2>
-    <p>
+      <p class="hero-kicker">Robotics · Learning · Vision</p>
+      <h1>Jiaqi Liang<span class="cn-name" lang="zh-CN">梁嘉琦</span></h1>
+      <div class="hero-about prose" id="about">
+        <h2 class="hero-about-title">About Me</h2>
+        <p>
       I am a M.S. student in Artificial Intelligence at <b>Peking University</b> (Sept. 2024 – present, expected June 2027).
       Before that, I received my B.S. in Computer Science and Technology from <b>Jilin University</b>.
-      I conducted research at the <b>PKU-Agibot Lab</b>, advised by Prof. <a href="https://zsdonghao.github.io/" target="_blank" rel="noopener">Hao Dong</a>
-      and Dr. <a href="https://warshallrho.github.io/" target="_blank" rel="noopener">Ruihai Wu</a>.
+      I conducted research at the <b>PKU-Agibot Lab</b>, advised by Prof. <a href="https://zsdonghao.github.io/" target="_blank" rel="noopener">Hao Dong</a>.
     </p>
     <p>
       My research centers on <b>generalizable robotic manipulation</b>, with a current focus on
       <b>world action models (WAMs)</b> learned from large-scale human and robot data.
       My broader interests include vision-language-action (VLA) models, visual affordance, and multi-modal policy learning.
     </p>
+      </div>
+      <div class="contact">
+        <a href="mailto:jiaqiliang@stu.pku.edu.cn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7L4 6v12h16V6l-8 5zm0-2 8-5H4l8 5z"/></svg>
+          Email
+        </a>
+        <a href="https://scholar.google.com/citations?user=LTiSIEcAAAAJ" target="_blank" rel="noopener">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+          Google Scholar
+        </a>
+        <a href="https://github.com/SCreatorX" target="_blank" rel="noopener">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+          CV
+        </a>
+      </div>
+    </div>
+    <aside class="hero-photo" aria-label="Portrait placeholder">
+      <!-- Replace the inner placeholder with <img src="assets/profile.jpg" alt="Jiaqi Liang"> and remove photo-placeholder from the frame. -->
+      <div class="photo-frame photo-placeholder">
+        <div class="photo-placeholder-inner">
+          <div class="photo-placeholder-mark">JL</div>
+          <div class="photo-placeholder-label">Portrait slot</div>
+          <div class="photo-placeholder-hint">Drop your photo here</div>
+        </div>
+      </div>
+      <div class="photo-caption">
+        <span>Jiaqi Liang</span>
+        <!-- Replace # with the photographer's URL, then remove aria-disabled. -->
+        <a href="#" id="photo-credit" aria-disabled="true">Taken by XXX <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
   </div>
-</section>
+</header>
+
+
 
 <section id="news">
   <div class="wrap">
     <h2>News</h2>
     <ul class="news">
-      <li><time>2026.09</time><span><b>OpenWAM</b> is released — paper, code and models are now <a href="https://openwam-official.github.io/" target="_blank" rel="noopener">public</a>.</span></li>
-      <li><time>2026.08</time><span><b>LD4WAM</b> is now on <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener">arXiv</a>.</span></li>
-      <li><time>2026.06</time><span><b>AdaDexGrasp</b> is accepted to <span class="hl">ECCV 2026</span>.</span></li>
-      <li><time>2026.05</time><span>Started as an Embodied AI research intern at <b>WUJI TECH</b>, working on world action models and <b>OpenWAM</b>.</span></li>
-      <li><time>2026.01</time><span><b>GarmentPile++</b> is accepted to <span class="hl">ICRA 2026</span>.</span></li>
-      <li><time>2026.01</time><span><b>PA3FF</b> is accepted to <span class="hl">ICLR 2026</span>.</span></li>
-      <li><time>2025.12</time><span><b>A3D</b> is accepted to AAAI 2026 as an <span class="hl">Oral</span> presentation.</span></li>
-      <li><time>2025.09</time><span><b>DexGarmentLab</b> is accepted to NeurIPS 2025 as a <span class="hl">Spotlight</span>.</span></li>
+      <li><time datetime="2026-09">2026.09</time><span><b>OpenWAM</b> is released — paper, code and models are now <a href="https://openwam-official.github.io/" target="_blank" rel="noopener">public</a>.</span></li>
+      <li><time datetime="2026-08">2026.08</time><span><b>LD4WAM</b> is now on <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener">arXiv</a>.</span></li>
+      <li><time datetime="2026-06">2026.06</time><span><b>AdaDexGrasp</b> is accepted to <span class="hl">ECCV 2026</span>.</span></li>
+      <li><time datetime="2026-05">2026.05</time><span>Started as an Embodied AI research intern at <b>WUJI TECH</b>, working on world action models and <b>OpenWAM</b>.</span></li>
+      <li><time datetime="2026-01">2026.01</time><span><b>GarmentPile++</b> is accepted to <span class="hl">ICRA 2026</span>.</span></li>
+      <li><time datetime="2026-01">2026.01</time><span><b>PA3FF</b> is accepted to <span class="hl">ICLR 2026</span>.</span></li>
+      <li><time datetime="2025-12">2025.12</time><span><b>A3D</b> is accepted to AAAI 2026 as an <span class="hl">Oral</span> presentation.</span></li>
+      <li><time datetime="2025-09">2025.09</time><span><b>DexGarmentLab</b> is accepted to NeurIPS 2025 as a <span class="hl">Spotlight</span>.</span></li>
     </ul>
   </div>
 </section>
@@ -366,7 +531,7 @@
         <b>Peking University</b>
         <p>M.S. in Artificial Intelligence, expected June 2027</p>
       </div>
-      <div class="edu-logo has-img"><img src="assets/logo-pku.png" alt="Peking University logo"></div>
+      <div class="edu-logo has-img"><img loading="lazy" decoding="async" src="assets/logo-pku.png" alt="Peking University logo"></div>
     </div>
     <div class="edu-card">
       <div class="edu-time">Sept. 2020 – July 2024</div>
@@ -374,7 +539,7 @@
         <b>Jilin University</b>
         <p>B.S. in Computer Science and Technology</p>
       </div>
-      <div class="edu-logo has-img"><img src="assets/logo-jlu.png" alt="Jilin University logo"></div>
+      <div class="edu-logo has-img"><img loading="lazy" decoding="async" src="assets/logo-jlu.png" alt="Jilin University logo"></div>
     </div>
   </div>
 </section>
@@ -384,19 +549,36 @@
     <h2>Publications</h2>
     <p class="pub-note">* indicates equal contribution</p>
 
+    <!-- GroundingPI -->
+    <div class="pub">
+      <div class="pub-media has-img">
+        <img loading="lazy" decoding="async" src="https://groundingpi.github.io/assets/architecture.png" alt="GroundingPI model architecture">
+      </div>
+      <div class="pub-body">
+        <div class="pub-title">GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives</div>
+        <p class="pub-authors">Qize Yu*, Lianrui Fan*, Boyu Chen*, <span class="me">Jiaqi Liang*</span>, Xini Ding*, Yue Chen, Zetian Song, Yuran Wang, Yi Zou, Kaixuan Wang, Tianxing Chen, Wenxuan Song, Bohan Zhou, Mingleyang Li, Siqiao Huang, Yuqi Ye, Caigao Jiang, Wei Wei, Ruihai Wu, Hang Zhang, Yixiao Ge, Shuchang Zhou, Shilong Liu, Xianming Liu, Ping Luo, Shiyu Huang</p>
+        <div class="pub-venue"><span class="badge">arXiv 2026</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2609.39601" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/groundingpi/GroundingPI" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://groundingpi.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+        </div>
+      </div>
+    </div>
+
     <!-- OpenWAM -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-openwam.jpg" alt="OpenWAM overview figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-openwam.jpg" alt="OpenWAM overview figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining</div>
         <p class="pub-authors">Yuran Wang*, Siqiao Huang*, Mingleyang Li*, Chenhao Zhang*, <span class="me">Jiaqi Liang*</span>, Weiyang Jin, Yue Chen, Xuemin Chi, Donghao Zhou, Qize Yu, Yu-Kai Wang, Yuhan Rui, Shenzhe Yao, Zhen Yuan, Zhenhao Shen, Kefei Zhu, Zijie Zhu, Ning Gao, Xiaowei Chi, Guanqi He, Shanghang Zhang, Hao Dong, Lin Shao, Hang Zhao</p>
         <div class="pub-venue"><span class="badge">arXiv 2026</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/OpenWAM-Official/OpenWAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://openwam-official.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/OpenWAM-Official/OpenWAM" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://openwam-official.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -404,16 +586,16 @@
     <!-- LD4WAM -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-ld4wam.jpg" alt="LD4WAM teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-ld4wam.jpg" alt="LD4WAM teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">LD4WAM: Learning Latent Dynamics from Human Videos for World Action Models</div>
         <p class="pub-authors">Zhenhao Shen*, <span class="me">Jiaqi Liang*</span>, Jasper Lu*, Feng Jiang, Yuran Wang, Chuanbo Wei, Jiayi Liu, Jianchun Yang, Qize Yu, Jiadi You, Ce Hao, Guanqi He, Chen Xie, Ruihai Wu</p>
         <div class="pub-venue"><span class="badge">Under review</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/stubborn111/LD4WAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://stubborn111.github.io/LD4WAM/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/stubborn111/LD4WAM" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://stubborn111.github.io/LD4WAM/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -421,16 +603,16 @@
     <!-- AdaDexGrasp -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-adadexgrasp.jpg" alt="AdaDexGrasp teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-adadexgrasp.jpg" alt="AdaDexGrasp teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">AdaDexGrasp: Adaptive Dexterous Grasping via 3D Visuo-Tactile Representation Fusion</div>
         <p class="pub-authors">Xirui Liang, <span class="me">Jiaqi Liang*</span>, Jingkai Xu*, Yuran Wang*, Ruochong Li, Yuanpei Chen, Masayoshi Tomizuka, Wei Zhan, Ruihai Wu</p>
         <div class="pub-venue"><span class="badge">ECCV 2026</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2608.07600" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/Xirui1208/AdaDexGrasp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://xirui1208.github.io/AdaDexGrasp/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2608.07600" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/Xirui1208/AdaDexGrasp" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://xirui1208.github.io/AdaDexGrasp/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -438,16 +620,16 @@
     <!-- AffordanceVLA -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-affordancevla.jpg" alt="AffordanceVLA teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-affordancevla.jpg" alt="AffordanceVLA teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding</div>
         <p class="pub-authors">Qize Yu*, Jiadi You*, Yuran Wang, <span class="me">Jiaqi Liang</span>, Bowen Ping, Yang Tian, Yue Chen, Minghong Cai, Zeying Gong, Ruihai Wu, Yinchuan Li, Junwei Liang, Ying-Cong Chen</p>
         <div class="pub-venue"><span class="badge">Under review</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2606.06155" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/Skywalker-yqz/AffordanceVLA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://skywalker-yqz.github.io/AffordanceVLA/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2606.06155" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/Skywalker-yqz/AffordanceVLA" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://skywalker-yqz.github.io/AffordanceVLA/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -455,16 +637,16 @@
     <!-- A3D -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-a3d.jpg" alt="A3D teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-a3d.jpg" alt="A3D teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">A3D: Adaptive Affordance Assembly with Dual-Arm Manipulation</div>
         <p class="pub-authors"><span class="me">Jiaqi Liang*</span>, Yue Chen*, Qize Yu*, Yan Shen, Haipeng Zhang, Hao Dong, Ruihai Wu</p>
         <div class="pub-venue"><span class="badge">AAAI 2026</span><span class="badge award">Oral</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2601.11076" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/a3d-11011/Adaptive-Affordance-Assembly-with-Dual-Arm-Manipulation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://a3d-11011.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2601.11076" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/a3d-11011/Adaptive-Affordance-Assembly-with-Dual-Arm-Manipulation" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://a3d-11011.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -472,16 +654,16 @@
     <!-- PA3FF -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-pa3ff.jpg" alt="PA3FF teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-pa3ff.jpg" alt="PA3FF teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">PA3FF: Learning Part-Aware Dense 3D Feature Field for Generalizable Articulated Object Manipulation</div>
         <p class="pub-authors">Yue Chen*, Muqing Jiang*, Ruihai Wu*, Kaifeng Zheng, <span class="me">Jiaqi Liang</span>, Chenrui Tie, Haoran Lu, Hao Dong</p>
         <div class="pub-venue"><span class="badge">ICLR 2026</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2602.14193" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/PA3FF/PA3FF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://pa3ff.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2602.14193" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/PA3FF/PA3FF" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://pa3ff.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -489,16 +671,16 @@
     <!-- GarmentPile++ -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-garmentpile.jpg" alt="GarmentPile++ teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-garmentpile.jpg" alt="GarmentPile++ teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">GarmentPile++: Affordance-Driven Cluttered Garment Retrieval</div>
         <p class="pub-authors">Mingleyang Li*, Yuran Wang*, Yue Chen, Tianxing Chen, <span class="me">Jiaqi Liang</span>, Zishun Shen, Haoran Lu, Ruihai Wu, Hao Dong</p>
         <div class="pub-venue"><span class="badge">ICRA 2026</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2603.04158" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/d-finite/GarmentPile2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://garmentpile2.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2603.04158" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/d-finite/GarmentPile2" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://garmentpile2.github.io/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -506,16 +688,16 @@
     <!-- DexGarmentLab -->
     <div class="pub">
       <div class="pub-media has-img">
-        <img src="assets/teaser-dexgarmentlab.jpg" alt="DexGarmentLab teaser figure">
+        <img loading="lazy" decoding="async" src="assets/teaser-dexgarmentlab.jpg" alt="DexGarmentLab teaser figure">
       </div>
       <div class="pub-body">
         <div class="pub-title">DexGarmentLab: Dexterous Garment Manipulation Environment with Generalizable Policy</div>
         <p class="pub-authors">Yuran Wang*, Ruihai Wu*, Yue Chen*, Jiarui Wang, <span class="me">Jiaqi Liang</span>, Ziyu Zhu, Haoran Geng, Pieter Abbeel, Jitendra Malik, Hao Dong</p>
         <div class="pub-venue"><span class="badge">NeurIPS 2025</span><span class="badge award">Spotlight</span></div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2505.11032" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
-          <a href="https://github.com/wayrise/DexGarmentLab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
-          <a href="https://wayrise.github.io/DexGarmentLab/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://arxiv.org/abs/2505.11032" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://github.com/wayrise/DexGarmentLab" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://wayrise.github.io/DexGarmentLab/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
         </div>
       </div>
     </div>
@@ -539,7 +721,7 @@
       </li>
       <li>
         <div class="tl-head"><b>PKU-Agibot Lab, Peking University</b><span class="tl-date">Sept. 2024 – Dec. 2025 · Beijing</span></div>
-        <div class="tl-role">Student Researcher · Advisors: Prof. Hao Dong &amp; Dr. Ruihai Wu</div>
+        <div class="tl-role">Student Researcher · Advisor: Prof. Hao Dong</div>
         <p class="tl-desc">Research on affordance-based robotic manipulation — dual-arm collaborative assembly, dexterous garment manipulation, and articulated object manipulation — leading to publications at AAAI, NeurIPS, ICLR, and ICRA.</p>
       </li>
     </ul>
@@ -552,5 +734,46 @@
   </div>
 </footer>
 
+</div>
+<script>
+(() => {
+  const body = document.body;
+  const sections = [...document.querySelectorAll('#about, section[id]')];
+  const links = [...document.querySelectorAll('nav .links a')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('section h2, .news li, .edu-card, .pub, .timeline li').forEach((element) => {
+      element.classList.add('reveal');
+      observer.observe(element);
+    });
+  }
+
+  const updateNav = () => {
+    const nav = document.querySelector('nav');
+    const offset = window.scrollY + nav.offsetHeight + 30;
+    let current = '';
+    sections.forEach((section) => { if (section.offsetTop <= offset) current = section.id; });
+    links.forEach((link) => {
+      const active = link.getAttribute('href') === `#${current}`;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    body.style.setProperty('--scroll', Math.min(window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1), 1));
+  };
+  updateNav();
+  window.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav, { passive: true });
+})();
+</script>
 </body>
 </html>
