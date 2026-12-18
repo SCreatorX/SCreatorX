@@ -427,6 +427,304 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
   .news time { flex-basis: auto; }
 }
 
+/* Experience cards with organization marks & intern notes */
+.timeline li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 18px 22px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.timeline li::before {
+  top: 40px;
+  transform: none;
+}
+.timeline li:hover {
+  box-shadow: 0 8px 22px rgba(55, 45, 38, .06);
+}
+.org-marks {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+}
+.org-marks img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.org-marks img.mark-wuji {
+  background: #1a1917;
+  padding: 5px;
+  box-shadow: 0 1px 4px rgba(26, 25, 23, .14);
+}
+.org-marks img.mark-lightwheel {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(26, 25, 23, .08);
+}
+.org-marks img.mark-pku {
+  border-radius: 50%;
+  background: #fff;
+}
+.org-marks img.mark-agibot {
+  background: #fff;
+  padding: 4px;
+  object-fit: cover;
+  object-position: left center;
+}
+.org-marks img:not(:only-child) {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(26, 25, 23, .10);
+}
+.org-marks img:first-child:not(:only-child) {
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+.org-marks img + img {
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  border-radius: 10px;
+}
+.tl-body {
+  min-width: 0;
+}
+.tl-head {
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.tl-head b {
+  font-family: var(--serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tl-date {
+  font-variant-numeric: tabular-nums;
+}
+.intern-notes {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(222, 214, 204, .95);
+  font-size: 13.6px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.intern-notes p + p {
+  margin-top: 3px;
+}
+.intern-notes .person {
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+.intern-notes .person a {
+  color: var(--accent);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(189, 99, 72, .38);
+  transition: border-color .15s ease, color .15s ease;
+}
+.intern-notes .person a:hover {
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .timeline li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 13px;
+    padding: 15px 16px;
+  }
+  .timeline li::before {
+    top: 31px;
+  }
+  .org-marks {
+    width: 44px;
+    height: 44px;
+  }
+  .org-marks img {
+    width: 40px;
+    height: 40px;
+  }
+  .org-marks img:not(:only-child) {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+/* Visitor 3D globe card */
+.visitor-section {
+  padding: 56px 0 72px;
+  border-top: 1px solid var(--line);
+}
+.visitor-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 28px 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(251, 250, 247, .88);
+  box-shadow: 0 14px 36px rgba(55, 45, 38, .06);
+  text-align: center;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.visitor-card:hover {
+  border-color: rgba(189, 99, 72, .42);
+}
+.visitor-globe-stage {
+  position: relative;
+  width: min(306px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.visitor-globe-stage.is-dragging {
+  cursor: grabbing;
+}
+.visitor-globe-stage::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(189, 99, 72, .10) 0%, rgba(189, 99, 72, .035) 54%, transparent 72%);
+}
+.visitor-globe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 1px rgba(154, 145, 136, .55)) drop-shadow(0 12px 24px rgba(55, 45, 38, .08));
+}
+.visitor-globe-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.visitor-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.visitor-toggle:hover,
+.visitor-toggle:focus-visible {
+  color: var(--accent);
+  background: rgba(242, 222, 213, .42);
+  border-color: rgba(189, 99, 72, .28);
+  outline: none;
+}
+.visitor-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+.visitor-card.is-open .visitor-toggle svg {
+  transform: rotate(180deg);
+}
+.visitor-status {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 13.2px;
+  font-variant-numeric: tabular-nums;
+}
+.visitor-details {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(222, 214, 204, .95);
+  text-align: left;
+}
+.visitor-updated {
+  margin-bottom: 10px;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+.visitor-list {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.visitor-list li + li {
+  border-top: 1px solid rgba(222, 214, 204, .55);
+}
+.visitor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13.2px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.visitor-row:hover,
+.visitor-row.is-active {
+  background: rgba(242, 222, 213, .55);
+  color: var(--ink);
+}
+.visitor-row:focus {
+  outline: none;
+}
+.visitor-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.visitor-place {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.visitor-count {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .visitor-card {
+    padding: 22px 18px 18px;
+  }
+  .visitor-globe-stage {
+    width: min(260px, 100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -445,6 +743,7 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
       <a href="#news">News</a>
       <a href="#education">Education</a>
       <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
     </span>
   </div>
@@ -512,6 +811,10 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
   <div class="wrap">
     <h2>News</h2>
     <ul class="news">
+      <li><time datetime="2026-12">2026.12</time><span><b>OpenWAM</b> and <b>GroundingPI</b> are accepted to <span class="hl">ICLR 2027</span>.</span></li>
+      <li><time datetime="2026-12">2026.12</time><span><b>Web-VLA</b> is now on <a href="https://arxiv.org/abs/2612.25745" target="_blank" rel="noopener">arXiv</a>.</span></li>
+      <li><time datetime="2026-11">2026.11</time><span><b>OpenWAM</b> wins <span class="hl">Best Paper</span> at the CoRL 2026 TAG Workshop.</span></li>
+      <li><time datetime="2026-11">2026.11</time><span><b>LD4WAM</b> is accepted to <span class="hl">AAAI 2027</span>.</span></li>
       <li><time datetime="2026-09">2026.09</time><span><b>OpenWAM</b> is released — paper, code and models are now <a href="https://openwam-official.github.io/" target="_blank" rel="noopener">public</a>.</span></li>
       <li><time datetime="2026-08">2026.08</time><span><b>LD4WAM</b> is now on <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener">arXiv</a>.</span></li>
       <li><time datetime="2026-06">2026.06</time><span><b>AdaDexGrasp</b> is accepted to <span class="hl">ECCV 2026</span>.</span></li>
@@ -551,6 +854,22 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
     <h2>Publications</h2>
     <p class="pub-note">* indicates equal contribution</p>
 
+    <!-- Web-VLA -->
+    <div class="pub">
+      <div class="pub-media has-img">
+        <img loading="lazy" decoding="async" src="assets/teaser-webvla.webp" alt="Web-VLA overview figure">
+      </div>
+      <div class="pub-body">
+        <div class="pub-title">Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos</div>
+        <p class="pub-authors">Feng Jiang*, YuAn Wang*, Yuntian Wang*, Yue Zhang, Shawn Xie, Yu Sun, Yifan Xie, Qian Li, Ruijun Zhang, Siyuan Ma, Xueyu Song, Yunpeng Mei, Yuanqi Yao, Jasper Lu, Zhenhao Shen, Haocheng Wang, Jinzhong Gu, <span class="me">Jiaqi Liang</span>, Ruihai Wu</p>
+        <div class="pub-venue"><span class="badge">arXiv 2026</span></div>
+        <div class="pub-links">
+          <a href="https://arxiv.org/abs/2612.25745" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
+          <a href="https://fffstrong.github.io/Web-VLA/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+        </div>
+      </div>
+    </div>
+
     <!-- GroundingPI -->
     <div class="pub">
       <div class="pub-media has-img">
@@ -559,7 +878,7 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
       <div class="pub-body">
         <div class="pub-title">GroundingPI: A Grounding Foundation Model towards Physical Intelligence with Visual Primitives</div>
         <p class="pub-authors">Qize Yu*, Lianrui Fan*, Boyu Chen*, <span class="me">Jiaqi Liang*</span>, Xini Ding*, Yue Chen, Zetian Song, Yuran Wang, Yi Zou, Kaixuan Wang, Tianxing Chen, Wenxuan Song, Bohan Zhou, Mingleyang Li, Siqiao Huang, Yuqi Ye, Caigao Jiang, Wei Wei, Ruihai Wu, Hang Zhang, Yixiao Ge, Shuchang Zhou, Shilong Liu, Xianming Liu, Ping Luo, Shiyu Huang</p>
-        <div class="pub-venue"><span class="badge">arXiv 2026</span></div>
+        <div class="pub-venue"><span class="badge">ICLR 2027</span></div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2609.39601" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
           <a href="https://github.com/groundingpi/GroundingPI" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
@@ -576,7 +895,7 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
       <div class="pub-body">
         <div class="pub-title">OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining</div>
         <p class="pub-authors">Yuran Wang*, Siqiao Huang*, Mingleyang Li*, Chenhao Zhang*, <span class="me">Jiaqi Liang*</span>, Weiyang Jin, Yue Chen, Xuemin Chi, Donghao Zhou, Qize Yu, Yu-Kai Wang, Yuhan Rui, Shenzhe Yao, Zhen Yuan, Zhenhao Shen, Kefei Zhu, Zijie Zhu, Ning Gao, Xiaowei Chi, Guanqi He, Shanghang Zhang, Hao Dong, Lin Shao, Hang Zhao</p>
-        <div class="pub-venue"><span class="badge">arXiv 2026</span></div>
+        <div class="pub-venue"><span class="badge">ICLR 2027</span><span class="badge award">Best Paper · CoRL 2026 TAG Workshop</span></div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
           <a href="https://github.com/OpenWAM-Official/OpenWAM" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
@@ -593,7 +912,7 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
       <div class="pub-body">
         <div class="pub-title">LD4WAM: Learning Latent Dynamics from Human Videos for World Action Models</div>
         <p class="pub-authors">Zhenhao Shen*, <span class="me">Jiaqi Liang*</span>, Jasper Lu*, Feng Jiang, Yuran Wang, Chuanbo Wei, Jiayi Liu, Jianchun Yang, Qize Yu, Jiadi You, Ce Hao, Guanqi He, Chen Xie, Ruihai Wu</p>
-        <div class="pub-venue"><span class="badge">Under review</span></div>
+        <div class="pub-venue"><span class="badge">AAAI 2027</span></div>
         <div class="pub-links">
           <a href="https://arxiv.org/abs/2608.22403" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6z"/></svg>Paper</a>
           <a href="https://github.com/stubborn111/LD4WAM" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
@@ -707,26 +1026,95 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
   </div>
 </section>
 
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <!-- LingBot Challenge (VLA SFT in Practice) -->
+    <div class="pub">
+      <div class="pub-media has-img">
+        <img loading="lazy" decoding="async" src="assets/teaser-lingbot.webp" alt="VLA SFT in Practice overview figure">
+      </div>
+      <div class="pub-body">
+        <div class="pub-title">VLA SFT in Practice: A Competition Report for the Robbyant Embodied AI Challenge</div>
+        <p class="pub-authors">Zeming Yang*, Jiabao Lu*, <span class="me">Jiaqi Liang*</span>, Zhenhao Shen*</p>
+        <div class="pub-venue"><span class="badge">LingBot Challenge 2026</span><span class="badge award">Second Prize · Observer Panel Special Award</span></div>
+        <div class="pub-links">
+          <a href="https://yzmyalier.github.io/Lingbot-Challenge-SST/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Project</a>
+          <a href="https://github.com/YzmYalier/Lingbot-Challenge-SST" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
     <h2>Experience</h2>
     <ul class="timeline">
       <li>
-        <div class="tl-head"><b>WUJI TECH</b><span class="tl-date">May 2026 – Present · Beijing</span></div>
-        <div class="tl-role">Embodied AI / Robotics Research Intern</div>
-        <p class="tl-desc">Conducting research on World-Action Models (WAMs); deeply involved in the development of OpenWAM.</p>
+        <div class="org-marks" aria-hidden="true">
+          <img class="mark-wuji" src="assets/logo-wuji.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        </div>
+        <div class="tl-body">
+          <div class="tl-head"><b>WUJI TECH</b><span class="tl-date">May 2026 – Nov. 2026 · Beijing</span></div>
+          <div class="tl-role">Embodied AI / Robotics Research Intern</div>
+          <p class="tl-desc">Conducted research on World-Action Models (WAMs); deeply involved in the development of OpenWAM.</p>
+          <div class="intern-notes">
+            <p>Mentored by <span class="person"><a href="https://guanqihe.github.io/" target="_blank" rel="noopener">Guanqi He</a></span>.</p>
+            <p>I’m glad I got to know <span class="person">Zhen Yuan</span>, <span class="person"><a href="https://knightnemo.github.io/" target="_blank" rel="noopener">Siqiao Huang</a></span>, <span class="person"><a href="https://www.krahsu.top/" target="_blank" rel="noopener">Chenhao Zhang</a></span>, <span class="person">Zijie Zhu</span>, <span class="person">Weiren Cai</span>, <span class="person"><a href="https://zhangyl4.github.io/" target="_blank" rel="noopener">Yulin Zhang</a></span>, <span class="person"><a href="https://xiaoxiongzzzz.github.io/" target="_blank" rel="noopener">Xiaoxiong Zhang</a></span>, <span class="person"><a href="https://jichuan-yu.github.io/" target="_blank" rel="noopener">Jichuan Yu</a></span>, and <span class="person">Yayan Li</span>.</p>
+          </div>
+        </div>
       </li>
       <li>
-        <div class="tl-head"><b>Lightwheel</b><span class="tl-date">Jan. 2026 – May 2026 · Beijing</span></div>
-        <div class="tl-role">Embodied AI / Robotics Research Intern</div>
-        <p class="tl-desc">Empirical studies on co-training world action models with human and robot data, focusing on scaling laws of human data and their impact on generalization.</p>
+        <div class="org-marks" aria-hidden="true">
+          <img class="mark-lightwheel" src="assets/logo-lightwheel.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+        </div>
+        <div class="tl-body">
+          <div class="tl-head"><b>Lightwheel</b><span class="tl-date">Jan. 2026 – May 2026 · Beijing</span></div>
+          <div class="tl-role">Embodied AI / Robotics Research Intern</div>
+          <p class="tl-desc">Empirical studies on co-training world action models with human and robot data, focusing on scaling laws of human data and their impact on generalization.</p>
+          <div class="intern-notes">
+            <p>Mentored by <span class="person"><a href="https://warshallrho.github.io/" target="_blank" rel="noopener">Ruihai Wu</a></span>.</p>
+            <p>I’m glad I got to know <span class="person"><a href="https://stubborn111.github.io/" target="_blank" rel="noopener">Zhenhao Shen</a></span>, <span class="person">Jasper Lu</span>, <span class="person">Feng Jiang</span>, <span class="person">Shawn Xie</span>, <span class="person">Shengqiang Xu</span>, <span class="person">Jade Yang</span>, and <span class="person">Jingkai Xu</span>.</p>
+          </div>
+        </div>
       </li>
       <li>
-        <div class="tl-head"><b>PKU-Agibot Lab, Peking University</b><span class="tl-date">Sept. 2024 – Dec. 2025 · Beijing</span></div>
-        <div class="tl-role">Student Researcher · Advisor: Prof. Hao Dong</div>
-        <p class="tl-desc">Research on affordance-based robotic manipulation — dual-arm collaborative assembly, dexterous garment manipulation, and articulated object manipulation — leading to publications at AAAI, NeurIPS, ICLR, and ICRA.</p>
+        <div class="org-marks" aria-hidden="true">
+          <img class="mark-pku" src="assets/logo-pku.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+          <img class="mark-agibot" src="assets/logo-agibot.png" alt="" width="48" height="48" loading="lazy" decoding="async">
+        </div>
+        <div class="tl-body">
+          <div class="tl-head"><b>PKU-Agibot Lab, Peking University</b><span class="tl-date">Sept. 2024 – Dec. 2025 · Beijing</span></div>
+          <div class="tl-role">Student Researcher</div>
+          <p class="tl-desc">Research on affordance-based robotic manipulation — dual-arm collaborative assembly, dexterous garment manipulation, and articulated object manipulation — leading to publications at AAAI, NeurIPS, ICLR, and ICRA.</p>
+          <div class="intern-notes">
+            <p>Mentored by <span class="person"><a href="https://zsdonghao.github.io/" target="_blank" rel="noopener">Hao Dong</a></span> and <span class="person"><a href="https://warshallrho.github.io/" target="_blank" rel="noopener">Ruihai Wu</a></span>.</p>
+            <p>I’m glad I got to know <span class="person"><a href="https://yuechen0614.github.io/" target="_blank" rel="noopener">Yue Chen</a></span>, <span class="person"><a href="https://wayrise.github.io/" target="_blank" rel="noopener">Yuran Wang</a></span>, <span class="person"><a href="https://skywalker-yqz.github.io/" target="_blank" rel="noopener">Qize Yu</a></span>, and <span class="person"><a href="https://d-finite.github.io/" target="_blank" rel="noopener">Mingleyang Li</a></span>.</p>
+          </div>
+        </div>
       </li>
     </ul>
+  </div>
+</section>
+
+<section id="visitors" class="visitor-section" aria-label="Visitor map">
+  <div class="wrap">
+    <div id="visitor-globe" class="visitor-card">
+      <div class="visitor-globe-stage">
+        <canvas class="visitor-globe-canvas" role="img" tabindex="0" aria-label="Interactive 3D globe of visitor locations. Drag or use arrow keys to rotate."></canvas>
+      </div>
+      <button type="button" class="visitor-toggle" aria-expanded="false" aria-controls="visitor-details">
+        <span>Visitor map</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <p class="visitor-status" role="status">Loading visitor map…</p>
+      <div id="visitor-details" class="visitor-details" hidden>
+        <p class="visitor-updated"></p>
+        <ul class="visitor-list"></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -777,5 +1165,6 @@ header.hero { min-height: calc(100svh - 72px); padding: 64px 0 80px; }
   window.addEventListener('resize', updateNav, { passive: true });
 })();
 </script>
+<script type="module" src="assets/visitor/visitor-globe.js"></script>
 </body>
 </html>

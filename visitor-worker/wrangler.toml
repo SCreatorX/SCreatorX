@@ -1,0 +1,14 @@
+name = "jiaqi-visitor-ingress"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+[vars]
+# Comma-separated origins allowed to submit visits.
+ALLOWED_ORIGINS = "https://screatorx.github.io"
+# Deduplicate repeat visits from the same IP within this window (seconds).
+DEDUP_WINDOW_SECONDS = "600"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jiaqi-visitor-db"
+database_id = "91090b1d-c581-4bed-b4cf-3a7ee2fa6114"
